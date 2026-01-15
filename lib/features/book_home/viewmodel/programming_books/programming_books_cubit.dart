@@ -11,7 +11,11 @@ class ProgrammingBooksCubit extends Cubit<ProgrammingBooksStates> {
     emit(ProgrammingBooksLoadingState());
     final result = await homeRepo.getProgrammingBooks();
     result.fold(
-      (failure) => emit(ProgrammingBooksFailureState(failure.message)),
+      (failure) {
+        print("=================");
+        print(failure);
+        emit(ProgrammingBooksFailureState(failure.message));
+      },
       (books) => emit(ProgrammingBooksSuccessState(books)),
     );
   }

@@ -40,7 +40,7 @@ class BookModel extends Equatable {
           .toList(),
       publishedDate: json['volumeInfo']['publishedDate'],
       pageCount: json['volumeInfo']['pageCount'],
-      thumbnail: json['volumeInfo']['imageLinks']['thumbnail'],
+      thumbnail: json['volumeInfo']['imageLinks']?['thumbnail'],
       language: json['volumeInfo']['language'],
       previewLink: json['volumeInfo']['previewLink'],
       infoLink: json['volumeInfo']['infoLink'],

@@ -23,6 +23,8 @@ class BookHomeRepoImpl implements BookHomeRepo {
       //return Right(books);
       return right(books);
     } catch (e) {
+      print("==========");
+      print(e);
       if(e is DioException){
         return left(ServerFailure.fromDioException(e));
       }
@@ -41,6 +43,8 @@ class BookHomeRepoImpl implements BookHomeRepo {
 
       return right(BookModel.fromJson(data));
     } catch (e) {
+      print("===============");
+      print(e);
       if(e is DioException){
         return left(ServerFailure.fromDioException(e));
       }
@@ -62,6 +66,7 @@ class BookHomeRepoImpl implements BookHomeRepo {
       //return Right(books);
       return right(books);
     } catch (e) {
+
       if(e is DioException){
         return left(ServerFailure.fromDioException(e));
       }

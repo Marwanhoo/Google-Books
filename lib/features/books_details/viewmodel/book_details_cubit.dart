@@ -11,7 +11,9 @@ class BookDetailsCubit extends Cubit<BookDetailsStates> {
     final result = await homeRepo.getBookDetails(id: id);
     result.fold(
       (failure) => emit(BookDetailsFailureState(failure.message)),
-      (books) => emit(BookDetailsSuccessState(books)),
+      (books) {
+        emit(BookDetailsSuccessState(books));
+      },
     );
   }
 }

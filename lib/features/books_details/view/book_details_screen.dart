@@ -33,9 +33,9 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
       body: BlocConsumer<BookDetailsCubit, BookDetailsStates>(
         listener: (context, state) {
           if (state is BookDetailsSuccessState) {
-            BlocProvider.of<SimilarBooksCubit>(context).getSimilarBooks(
-              subject: state.book.categories?.first ?? '',
-            );
+            // BlocProvider.of<SimilarBooksCubit>(context).getSimilarBooks(
+            //   subject: state.book.categories?.first ?? '',
+            // );
           }
         },
         builder: (context, state) {
